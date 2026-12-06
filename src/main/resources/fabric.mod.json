@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "bunnys-better-displays",
+	"version": "${version}",
+	"name": "Bunny's Better Displays",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/bunnys-better-displays/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.bunny.betterdisplays.BunnysBetterDisplays"
+		],
+		"fabric-datagen": [
+			"net.bunny.betterdisplays.BunnysBetterDisplaysDataGenerator"
+		]
+	},
+	"mixins": [
+		"bunnys-better-displays.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
