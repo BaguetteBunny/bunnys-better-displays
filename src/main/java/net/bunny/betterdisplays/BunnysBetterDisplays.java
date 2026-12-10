@@ -1,5 +1,6 @@
 package net.bunny.betterdisplays;
 
+import net.bunny.betterdisplays.events.ModEvents;
 import net.bunny.betterdisplays.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 
@@ -13,5 +14,7 @@ public class BunnysBetterDisplays implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.registerModItems();
+
+		ModEvents.register();
 	}
 }
