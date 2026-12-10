@@ -1,0 +1,12 @@
+{
+  "title.bunnys-better-displays.config": "Better Displays Config",
+  "category.bunnys-better-displays.general": "General",
+  "option.bunnys-better-displays.disableItemFrameInteractionIfChest": "Disable Item Frame Interaction On Chests",
+  "option.bunnys-better-displays.disableItemFrameInteractionIfChest.tooltip": "Clicking an item frame attached to a chest opens the chest instead of rotating the item. Sneak to interact with the item frame.",
+
+  "item.bunnys-better-displays.small_item_frame": "Small Item Frame",
+  "item.bunnys-better-displays.big_item_frame": "Big Item Frame",
+  "item.bunnys-better-displays.small_glow_item_frame": "Small Glow Item Frame",
+  "item.bunnys-better-displays.big_glow_item_frame": "Big Glow Item Frame"
+
+}
