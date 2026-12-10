@@ -7,6 +7,9 @@
   "item.bunnys-better-displays.small_item_frame": "Small Item Frame",
   "item.bunnys-better-displays.big_item_frame": "Big Item Frame",
   "item.bunnys-better-displays.small_glow_item_frame": "Small Glow Item Frame",
-  "item.bunnys-better-displays.big_glow_item_frame": "Big Glow Item Frame"
+  "item.bunnys-better-displays.big_glow_item_frame": "Big Glow Item Frame",
 
+  "item.bunnys-better-displays.small_armor_stand": "Small Armor Stand",
+  "item.bunnys-better-displays.small_plateless_armor_stand": "Small Plateless Armor Stand",
+  "item.bunnys-better-displays.plateless_armor_stand": "Plateless Armor Stand"
 }

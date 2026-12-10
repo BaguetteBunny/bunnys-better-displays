@@ -23,5 +23,9 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.SMALL_GLOW_ITEM_FRAME, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BIG_ITEM_FRAME, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BIG_GLOW_ITEM_FRAME, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.SMALL_ARMOR_STAND, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.SMALL_PLATELESS_ARMOR_STAND, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PLATELESS_ARMOR_STAND, ModelTemplates.FLAT_ITEM);
     }
 }

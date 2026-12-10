@@ -1,9 +1,15 @@
 // 26.1.2	-999999999-01-01T00:00:00	Bunny's Better Displays/Model Definitions
 acdc009c1b67fe6ae6c02f345bed06c36c648187 assets/bunnys-better-displays/items/big_glow_item_frame.json
 44b2f1eaaa4201df5eec085d902d49ed71bcfce8 assets/bunnys-better-displays/items/big_item_frame.json
+3450851a85ca2899e83c1d8560dc1aeff05e78ec assets/bunnys-better-displays/items/plateless_armor_stand.json
+8135a9321525db0d63854c3efb8cd9196459172d assets/bunnys-better-displays/items/small_armor_stand.json
 bd4590e07f5984e9a1ebf94fba87fa41b805df0a assets/bunnys-better-displays/items/small_glow_item_frame.json
 2c581d72a061bfd0e4718180ed85f516040623f5 assets/bunnys-better-displays/items/small_item_frame.json
+0ba996c198896258ff68f5800eb2ff8d27f36101 assets/bunnys-better-displays/items/small_plateless_armor_stand.json
 621e020a5537638cb3c630ccbe00ca0c6c07ec54 assets/bunnys-better-displays/models/item/big_glow_item_frame.json
 79a11acbf99687fa9faafb0f130e91f561922d21 assets/bunnys-better-displays/models/item/big_item_frame.json
+9ecb79211ded2d2f84635fd55a536ce5185223e6 assets/bunnys-better-displays/models/item/plateless_armor_stand.json
+68d68eda5c638cf783004b26ab6f5910af25b370 assets/bunnys-better-displays/models/item/small_armor_stand.json
 982fde4f4381184b457e03348675546cc5f975c0 assets/bunnys-better-displays/models/item/small_glow_item_frame.json
 2f1abb8e04af5168506f25137bd4552a50b3e859 assets/bunnys-better-displays/models/item/small_item_frame.json
+c518162a99650f50130f6aea9399cb77e6e552ba assets/bunnys-better-displays/models/item/small_plateless_armor_stand.json

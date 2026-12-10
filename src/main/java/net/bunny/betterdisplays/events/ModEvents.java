@@ -1,6 +1,8 @@
 package net.bunny.betterdisplays.events;
 
+import net.bunny.betterdisplays.config.ModConfig;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -11,6 +13,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,10 +26,53 @@ import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import org.jetbrains.annotations.Nullable;
 
 public class ModEvents {
     public static void register() {
         UseBlockCallback.EVENT.register(ModEvents::changeSignFormat);
+        UseEntityCallback.EVENT.register(ModEvents::changeArmorStand);
+    }
+
+    private static InteractionResult changeArmorStand(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
+        if (hand != InteractionHand.MAIN_HAND || level.isClientSide() || !player.isShiftKeyDown() || !(entity instanceof ArmorStand stand)) {
+            return InteractionResult.PASS;
+        }
+
+        ItemStack stack = player.getMainHandItem();
+
+        if (stack.is(Items.STICK) && !stand.showArms()) {
+            stand.setShowArms(true);
+            if (!player.hasInfiniteMaterials()) stack.shrink(1);
+        } else if (stack.is(Items.PHANTOM_MEMBRANE) && !stand.isInvisible()) {
+            stand.setInvisible(true);
+            if (!player.hasInfiniteMaterials()) stack.shrink(1);
+        } else {
+            ItemStack playerHead  = player.getItemBySlot(EquipmentSlot.HEAD);
+            ItemStack playerChest = player.getItemBySlot(EquipmentSlot.CHEST);
+            ItemStack playerLegs  = player.getItemBySlot(EquipmentSlot.LEGS);
+            ItemStack playerFeet  = player.getItemBySlot(EquipmentSlot.FEET);
+            ItemStack playerHand  = player.getItemBySlot(EquipmentSlot.MAINHAND);
+
+            player.setItemSlot(EquipmentSlot.HEAD,  stand.getItemBySlot(EquipmentSlot.HEAD));
+            player.setItemSlot(EquipmentSlot.CHEST, stand.getItemBySlot(EquipmentSlot.CHEST));
+            player.setItemSlot(EquipmentSlot.LEGS,  stand.getItemBySlot(EquipmentSlot.LEGS));
+            player.setItemSlot(EquipmentSlot.FEET,  stand.getItemBySlot(EquipmentSlot.FEET));
+
+            stand.setItemSlot(EquipmentSlot.HEAD,  playerHead);
+            stand.setItemSlot(EquipmentSlot.CHEST, playerChest);
+            stand.setItemSlot(EquipmentSlot.LEGS,  playerLegs);
+            stand.setItemSlot(EquipmentSlot.FEET,  playerFeet);
+
+            if (stand.showArms()) {
+                player.setItemSlot(EquipmentSlot.MAINHAND, stand.getItemBySlot(EquipmentSlot.MAINHAND));
+                stand.setItemSlot(EquipmentSlot.MAINHAND, playerHand);
+            }
+        }
+
+        level.playSound(null, stand.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        return InteractionResult.SUCCESS_SERVER;
     }
 
     private static InteractionResult changeSignFormat(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
@@ -83,6 +131,13 @@ public class ModEvents {
 
         for (Holder<Enchantment> enchantment : stored.keySet()) {
             if (enchantment.is(EnchantmentTags.CURSE)) return true;
+        }
+        return false;
+    }
+
+    public static boolean hasAnyEquipment(ArmorStand stand) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (!stand.getItemBySlot(slot).isEmpty()) return true;
         }
         return false;
     }

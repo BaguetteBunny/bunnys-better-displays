@@ -5,7 +5,11 @@
 	"mixins": [
 		"ItemFrameMixin",
 		"ItemFrameRendererMixin",
-		"ItemFrameRenderStateMixin"
+		"ItemFrameRenderStateMixin",
+
+		"ArmorStandInvoker",
+		"ArmorStandMixin",
+		"ArmorStandRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
