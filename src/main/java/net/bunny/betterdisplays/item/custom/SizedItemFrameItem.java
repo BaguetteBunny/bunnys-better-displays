@@ -48,6 +48,7 @@ public class SizedItemFrameItem extends Item {
             }
 
             ((ItemFrameAccess) entity).bunny$setItemScale(this.size);
+            ((ItemFrameAccess) entity).bunny$setItemFrameScale(this.size);
 
             EntityType.createDefaultStackConfig(level, itemInHand, player).accept(entity);
             if (entity.survives()) {
