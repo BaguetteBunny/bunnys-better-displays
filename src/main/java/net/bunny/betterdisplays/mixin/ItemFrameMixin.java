@@ -1,6 +1,8 @@
 package net.bunny.betterdisplays.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.bunny.betterdisplays.config.ModConfig;
+import net.bunny.betterdisplays.item.ModItems;
 import net.bunny.betterdisplays.util.ItemFrameAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,6 +11,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -27,11 +30,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -85,20 +90,35 @@ public abstract class ItemFrameMixin extends Entity implements ItemFrameAccess {
         this.getEntityData().set(ITEM_FRAME_SCALE, scale);
     }
     
-    @Inject(
-            method = "dropItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Z)V",
-            at = @At("HEAD")
-    )
-    private void bunny$dropExtras(ServerLevel level, Entity causedBy, boolean withFrame, CallbackInfo ci) {
+    @Inject(method = "dropItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Z)V", at = @At("HEAD"), cancellable = true)
+    private void bunny$dropMembrane(ServerLevel level, Entity causedBy, boolean withFrame, CallbackInfo ci) {
         if (this.fixed) return;
 
         ItemFrame frame = (ItemFrame) (Object) this;
         boolean drops = level.getGameRules().get(GameRules.ENTITY_DROPS) && !(causedBy instanceof Player p && p.hasInfiniteMaterials());
 
-        // Drop Membrane if Invis (only when the frame itself breaks)
         if (drops && withFrame && frame.isInvisible()) {
             bunny$spawn(level, new ItemStack(Items.PHANTOM_MEMBRANE));
         }
+    }
+
+    @ModifyExpressionValue(
+            method = {
+                    "dropItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Z)V",
+                    "getPickResult"
+            },
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/decoration/ItemFrame;getFrameItemStack()Lnet/minecraft/world/item/ItemStack;"
+            )
+    )
+    private ItemStack bunny$dropSizedFrame(ItemStack original) {
+        float scale = this.bunny$getItemScale();
+        boolean glow = this.is(EntityType.GLOW_ITEM_FRAME);
+
+        if (scale > 0.1F)  return new ItemStack(glow ? ModItems.BIG_GLOW_ITEM_FRAME : ModItems.BIG_ITEM_FRAME);
+        if (scale < -0.1F) return new ItemStack(glow ? ModItems.SMALL_GLOW_ITEM_FRAME : ModItems.SMALL_ITEM_FRAME);
+        return original;
     }
 
     @Unique
@@ -144,5 +164,20 @@ public abstract class ItemFrameMixin extends Entity implements ItemFrameAccess {
     @Unique
     private boolean bunny$isChest(Block block) {
         return block instanceof ChestBlock || block instanceof EnderChestBlock;
+    }
+
+    @Unique
+    private float bunny$sizePitch() {
+        return Mth.clamp(1.0F - this.bunny$getItemScale() * 1.5F, 0.5F, 2.0F);
+    }
+
+    @ModifyArg(method = "playPlacementSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ItemFrame;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 2)
+    private float bunny$placePitch(float pitch) {
+        return pitch * bunny$sizePitch();
+    }
+
+    @ModifyArg(method = "dropItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ItemFrame;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"), index = 2)
+    private float bunny$breakPitch(float pitch) {
+        return pitch * bunny$sizePitch();
     }
 }
