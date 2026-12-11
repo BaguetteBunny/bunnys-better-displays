@@ -3,13 +3,13 @@
 	"package": "net.bunny.betterdisplays.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ItemFrameMixin",
-		"ItemFrameRendererMixin",
-		"ItemFrameRenderStateMixin",
-
+		"AnvilMenuMixin",
 		"ArmorStandInvoker",
 		"ArmorStandMixin",
-		"ArmorStandRendererMixin"
+		"ArmorStandRendererMixin",
+		"ItemFrameMixin",
+		"ItemFrameRendererMixin",
+		"ItemFrameRenderStateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

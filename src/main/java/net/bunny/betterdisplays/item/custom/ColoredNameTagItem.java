@@ -1,5 +1,7 @@
 package net.bunny.betterdisplays.item.custom;
 
+import net.bunny.betterdisplays.components.ModComponents;
+import net.bunny.betterdisplays.components.custom.NameTagProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -47,15 +49,17 @@ public class ColoredNameTagItem extends NameTagItem {
         if (colorlessText == null || target instanceof Player) return InteractionResult.PASS;
 
         if (!player.level().isClientSide() && target.isAlive()) {
+            Component named;
             if (this.firstTextColor != this.secondTextColor) {
-                target.setCustomName(setGradient(colorlessText, this.firstTextColor, this.secondTextColor));
+                named = setGradient(colorlessText, this.firstTextColor, this.secondTextColor);
             } else {
-                int color = NAME_COLORS.getOrDefault(colorlessText.getString(), this.firstTextColor);
-                target.setCustomName(colorize(colorlessText, color));
+                named = colorize(colorlessText, NAME_COLORS.getOrDefault(colorlessText.getString(), this.firstTextColor));
             }
 
-            if (target instanceof Mob mob) mob.setPersistenceRequired();
+            NameTagProperties props = stack.getOrDefault(ModComponents.NAME_TAG_PROPERTIES, NameTagProperties.EMPTY);
+            target.setCustomName(props.apply(named));
 
+            if (target instanceof Mob mob) mob.setPersistenceRequired();
             if (!player.hasInfiniteMaterials()) stack.shrink(1);
         }
 

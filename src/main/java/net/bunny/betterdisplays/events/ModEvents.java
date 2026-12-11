@@ -1,7 +1,10 @@
 package net.bunny.betterdisplays.events;
 
+import net.bunny.betterdisplays.components.ModComponents;
+import net.bunny.betterdisplays.components.custom.NameTagProperties;
 import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.item.custom.ColoredNameTagItem;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
@@ -19,8 +22,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
@@ -31,19 +36,43 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class ModEvents {
     public static void register() {
         UseBlockCallback.EVENT.register(ModEvents::changeSignFormat);
         UseEntityCallback.EVENT.register(ModEvents::changeArmorStand);
-        UseEntityCallback.EVENT.register(ModEvents::overrideInteractionForNameTag);
+        UseEntityCallback.EVENT.register(ModEvents::applyNameTagFormatting);
+        ItemTooltipCallback.EVENT.register(ModEvents::applyNameTagFormatTooltip);
     }
 
-    private static InteractionResult overrideInteractionForNameTag(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
+    private static void applyNameTagFormatTooltip(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> components) {
+        NameTagProperties p = itemStack.get(ModComponents.NAME_TAG_PROPERTIES);
+        if (p == null) return;
+        if (p.bold()) components.add(Component.translatable("tooltip.bunnys-better-displays.format.bold").withStyle(ChatFormatting.GRAY));
+        if (p.italic()) components.add(Component.translatable("tooltip.bunnys-better-displays.format.italic").withStyle(ChatFormatting.GRAY));
+        if (p.obfuscated()) components.add(Component.translatable("tooltip.bunnys-better-displays.format.obfuscated").withStyle(ChatFormatting.GRAY));
+    }
+
+    private static InteractionResult applyNameTagFormatting(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
         if (player.isSpectator()) return InteractionResult.PASS;
 
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.getItem() instanceof ColoredNameTagItem && entity instanceof LivingEntity living) {
+        if (!(entity instanceof LivingEntity living)) return InteractionResult.PASS;
+
+        if (stack.getItem() instanceof ColoredNameTagItem) {
             return stack.interactLivingEntity(player, living, hand);
+        }
+
+        if (stack.is(Items.NAME_TAG) && stack.has(ModComponents.NAME_TAG_PROPERTIES)) {
+            NameTagProperties props = stack.get(ModComponents.NAME_TAG_PROPERTIES);
+            int count = stack.getCount();
+            InteractionResult result = stack.interactLivingEntity(player, living, hand);
+            if (result.consumesAction() && !level.isClientSide() && living.getCustomName() != null) {
+                living.setCustomName(props.apply(living.getCustomName()));
+            }
+            if (player.hasInfiniteMaterials()) stack.setCount(count);
+            return result;
         }
         return InteractionResult.PASS;
     }
