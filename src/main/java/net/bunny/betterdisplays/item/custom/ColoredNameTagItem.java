@@ -1,12 +1,8 @@
 package net.bunny.betterdisplays.item.custom;
 
-import net.bunny.betterdisplays.item.ModItems;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,13 +11,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.NameTagItem;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
-import java.util.Set;
-import java.util.function.Consumer;
 
 public class ColoredNameTagItem extends NameTagItem {
     private static final Map<String, Integer> NAME_COLORS = Map.of(
@@ -68,16 +60,6 @@ public class ColoredNameTagItem extends NameTagItem {
         }
 
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void appendHoverText(@NonNull ItemStack stack, Item.@NonNull TooltipContext context, @NonNull TooltipDisplay tooltipDisplay, @NonNull Consumer<Component> builder, @NonNull TooltipFlag flag) {
-        if (this.firstTextColor == this.secondTextColor) return;
-
-        Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        String descKey = "item." + id.getNamespace() + "." + id.getPath() + ".desc";
-        builder.accept(Component.literal("• ").append(Component.translatable(descKey)).withStyle(ChatFormatting.GRAY));
-        super.appendHoverText(stack, context, tooltipDisplay, builder, flag);
     }
 
     private static MutableComponent colorize(Component text, int color) {
