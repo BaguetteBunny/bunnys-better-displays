@@ -1,6 +1,7 @@
 package net.bunny.betterdisplays.events;
 
 import net.bunny.betterdisplays.config.ModConfig;
+import net.bunny.betterdisplays.item.custom.ColoredNameTagItem;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
@@ -15,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +35,17 @@ public class ModEvents {
     public static void register() {
         UseBlockCallback.EVENT.register(ModEvents::changeSignFormat);
         UseEntityCallback.EVENT.register(ModEvents::changeArmorStand);
+        UseEntityCallback.EVENT.register(ModEvents::overrideInteractionForNameTag);
+    }
+
+    private static InteractionResult overrideInteractionForNameTag(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
+        if (player.isSpectator()) return InteractionResult.PASS;
+
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.getItem() instanceof ColoredNameTagItem && entity instanceof LivingEntity living) {
+            return stack.interactLivingEntity(player, living, hand);
+        }
+        return InteractionResult.PASS;
     }
 
     private static InteractionResult changeArmorStand(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {

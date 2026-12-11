@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bunnys-better-displays:item/blue_name_tag"
+  }
+}
