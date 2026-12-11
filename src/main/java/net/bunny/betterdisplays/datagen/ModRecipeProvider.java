@@ -1,0 +1,153 @@
+package net.bunny.betterdisplays.datagen;
+
+import net.bunny.betterdisplays.item.ModItems;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModRecipeProvider extends FabricRecipeProvider {
+    public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture);
+    }
+
+    @Override
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+        return new RecipeProvider(registries, output) {
+            @Override
+            public void buildRecipes() {
+
+                buildItemFrameRecipes();
+                buildArmorStandRecipes();
+                buildColoredNameTagRecipes();
+                buildGradientNameTagRecipes();
+
+            }
+
+            public void buildItemFrameRecipes() {
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.SMALL_ITEM_FRAME)
+                        .pattern(" X ")
+                        .pattern("XAX")
+                        .pattern(" X ")
+                        .define('A', Items.LEATHER)
+                        .define('X', Items.STICK)
+                        .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                        .save(output);
+
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.BIG_ITEM_FRAME)
+                        .pattern("XAX")
+                        .pattern("AAA")
+                        .pattern("XAX")
+                        .define('A', Items.LEATHER)
+                        .define('X', Items.STICK)
+                        .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                        .save(output);
+
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.SMALL_GLOW_ITEM_FRAME)
+                        .requires(Items.GLOW_INK_SAC)
+                        .requires(ModItems.SMALL_GLOW_ITEM_FRAME)
+                        .unlockedBy(getHasName(ModItems.SMALL_GLOW_ITEM_FRAME), has(ModItems.SMALL_GLOW_ITEM_FRAME))
+                        .save(output);
+
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.BIG_GLOW_ITEM_FRAME)
+                        .requires(Items.GLOW_INK_SAC)
+                        .requires(ModItems.BIG_GLOW_ITEM_FRAME)
+                        .unlockedBy(getHasName(ModItems.BIG_GLOW_ITEM_FRAME), has(ModItems.BIG_GLOW_ITEM_FRAME))
+                        .save(output);
+            }
+
+            public void buildArmorStandRecipes() {
+                shaped(RecipeCategory.MISC, ModItems.PLATELESS_ARMOR_STAND)
+                        .pattern("XXX")
+                        .pattern(" X ")
+                        .pattern("X X")
+                        .define('X', Items.STICK)
+                        .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                        .save(output);
+                shaped(RecipeCategory.MISC, ModItems.SMALL_PLATELESS_ARMOR_STAND)
+                        .pattern("X X")
+                        .pattern(" X ")
+                        .pattern("X X")
+                        .define('X', Items.STICK)
+                        .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                        .save(output);
+                shaped(RecipeCategory.MISC, ModItems.SMALL_ARMOR_STAND)
+                        .pattern("X X")
+                        .pattern(" X ")
+                        .pattern("XAX")
+                        .define('X', Items.STICK)
+                        .define('A', Items.SMOOTH_STONE_SLAB)
+                        .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                        .save(output);
+            }
+
+            public void buildColoredNameTagRecipes() {
+                nameTagRecipe(ModItems.LIGHT_GRAY_NAME_TAG, Items.LIGHT_GRAY_DYE);
+                nameTagRecipe(ModItems.GRAY_NAME_TAG, Items.GRAY_DYE);
+                nameTagRecipe(ModItems.BLACK_NAME_TAG, Items.BLACK_DYE);
+                nameTagRecipe(ModItems.BROWN_NAME_TAG, Items.BROWN_DYE);
+                nameTagRecipe(ModItems.RED_NAME_TAG, Items.RED_DYE);
+                nameTagRecipe(ModItems.ORANGE_NAME_TAG, Items.ORANGE_DYE);
+                nameTagRecipe(ModItems.YELLOW_NAME_TAG, Items.YELLOW_DYE);
+                nameTagRecipe(ModItems.LIME_NAME_TAG, Items.LIME_DYE);
+                nameTagRecipe(ModItems.GREEN_NAME_TAG, Items.GREEN_DYE);
+                nameTagRecipe(ModItems.CYAN_NAME_TAG, Items.CYAN_DYE);
+                nameTagRecipe(ModItems.LIGHT_BLUE_NAME_TAG, Items.LIGHT_BLUE_DYE);
+                nameTagRecipe(ModItems.BLUE_NAME_TAG, Items.BLUE_DYE);
+                nameTagRecipe(ModItems.PURPLE_NAME_TAG, Items.PURPLE_DYE);
+                nameTagRecipe(ModItems.MAGENTA_NAME_TAG, Items.MAGENTA_DYE);
+                nameTagRecipe(ModItems.PINK_NAME_TAG, Items.PINK_DYE);
+            }
+
+            public void buildGradientNameTagRecipes() {
+                gradientTagRecipe(ModItems.AQUAMARINE_NAME_TAG, ModItems.LIGHT_BLUE_NAME_TAG, Items.PRISMARINE_SHARD, Items.NAUTILUS_SHELL, Items.PRISMARINE_CRYSTALS);
+                gradientTagRecipe(ModItems.VOLCANIC_NAME_TAG, ModItems.RED_NAME_TAG, Items.REDSTONE, Items.MUSIC_DISC_LAVA_CHICKEN, Items.OBSIDIAN);
+                gradientTagRecipe(ModItems.BLOSSOM_NAME_TAG, ModItems.MAGENTA_NAME_TAG, Items.PINK_PETALS, Items.CHORUS_FLOWER, Items.CACTUS_FLOWER);
+                gradientTagRecipe(ModItems.PEACH_NAME_TAG, ModItems.ORANGE_NAME_TAG, Items.RESIN_CLUMP, Items.TRIAL_KEY, Items.GLISTERING_MELON_SLICE);
+                gradientTagRecipe(ModItems.FRAGRANT_NAME_TAG, ModItems.PINK_NAME_TAG, Items.PHANTOM_MEMBRANE, Items.DRAGON_BREATH, Items.EMERALD);
+                gradientTagRecipe(ModItems.RADIOACTIVE_NAME_TAG, ModItems.LIME_NAME_TAG, Items.TURTLE_SCUTE, Items.ENDER_EYE, Items.SLIME_BALL);
+                gradientTagRecipe(ModItems.CATACLYSM_NAME_TAG, ModItems.BLACK_NAME_TAG, Items.FERMENTED_SPIDER_EYE, Items.OMINOUS_BOTTLE, Items.WEEPING_VINES);
+                gradientTagRecipe(ModItems.IMMOLATION_NAME_TAG, ModItems.BROWN_NAME_TAG, Items.MAGMA_CREAM, Items.GOAT_HORN, Items.BLAZE_POWDER);
+                gradientTagRecipe(ModItems.IRIDESCENT_NAME_TAG, ModItems.BLUE_NAME_TAG, Items.GLOW_INK_SAC, Items.RABBIT_FOOT, Items.AMETHYST_SHARD);
+                gradientTagRecipe(ModItems.PRIMORDIAL_NAME_TAG, ModItems.YELLOW_NAME_TAG, Items.TURTLE_EGG, Items.SKELETON_SKULL, Items.EXPERIENCE_BOTTLE);
+                gradientTagRecipe(ModItems.WISP_NAME_TAG, ModItems.LIGHT_BLUE_NAME_TAG, Items.DISC_FRAGMENT_5, Items.DRIED_GHAST, Items.ECHO_SHARD);
+                gradientTagRecipe(ModItems.ASHEN_NAME_TAG, ModItems.GRAY_NAME_TAG, Items.WIND_CHARGE, Items.NETHER_STAR, Items.GUNPOWDER);
+            }
+
+            private void nameTagRecipe(Item nameTag, Item dye) {
+                shapeless(RecipeCategory.MISC, nameTag)
+                        .requires(Items.PAPER)
+                        .requires(Items.DIAMOND)
+                        .requires(dye)
+                        .unlockedBy(getHasName(dye), has(dye))
+                        .group("colored_name_tag")
+                        .save(output);
+            }
+
+            private void gradientTagRecipe(Item out, Item tag, Item corner, Item top, Item side) {
+                shaped(RecipeCategory.MISC, out)
+                        .pattern("ABA")
+                        .pattern("CTC")
+                        .pattern("ACA")
+                        .define('A', corner)
+                        .define('B', top)
+                        .define('C', side)
+                        .define('T', tag)
+                        .unlockedBy(getHasName(tag), has(tag))
+                        .group("gradient_name_tag")
+                        .save(output);
+            }
+        };
+    }
+
+    @Override
+    public String getName() {
+        return "TutorialMod Recipes";
+    }
+}

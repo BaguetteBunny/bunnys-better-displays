@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:wind_charge",
+    "B": "minecraft:nether_star",
+    "C": "minecraft:gunpowder",
+    "T": "bunnys-better-displays:gray_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:ashen_name_tag"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:stick"
+  },
+  "pattern": [
+    "XXX",
+    " X ",
+    "X X"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:plateless_armor_stand"
+  }
+}

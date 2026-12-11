@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:turtle_egg",
+    "B": "minecraft:skeleton_skull",
+    "C": "minecraft:experience_bottle",
+    "T": "bunnys-better-displays:yellow_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:primordial_name_tag"
+  }
+}

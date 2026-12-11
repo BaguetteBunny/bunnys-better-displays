@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_small_glow_item_frame": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bunnys-better-displays:small_glow_item_frame"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bunnys-better-displays:small_glow_item_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_small_glow_item_frame"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bunnys-better-displays:small_glow_item_frame"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:turtle_scute",
+    "B": "minecraft:ender_eye",
+    "C": "minecraft:slime_ball",
+    "T": "bunnys-better-displays:lime_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:radioactive_name_tag"
+  }
+}

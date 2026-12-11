@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:smooth_stone_slab",
+    "X": "minecraft:stick"
+  },
+  "pattern": [
+    "X X",
+    " X ",
+    "XAX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:small_armor_stand"
+  }
+}

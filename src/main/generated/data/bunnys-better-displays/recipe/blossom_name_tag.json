@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:pink_petals",
+    "B": "minecraft:chorus_flower",
+    "C": "minecraft:cactus_flower",
+    "T": "bunnys-better-displays:magenta_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:blossom_name_tag"
+  }
+}

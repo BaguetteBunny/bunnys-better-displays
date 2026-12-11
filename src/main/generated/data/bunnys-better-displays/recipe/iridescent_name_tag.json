@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:glow_ink_sac",
+    "B": "minecraft:rabbit_foot",
+    "C": "minecraft:amethyst_shard",
+    "T": "bunnys-better-displays:blue_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:iridescent_name_tag"
+  }
+}

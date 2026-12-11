@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magenta_name_tag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bunnys-better-displays:magenta_name_tag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bunnys-better-displays:blossom_name_tag"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magenta_name_tag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bunnys-better-displays:blossom_name_tag"
+    ]
+  }
+}

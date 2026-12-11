@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:resin_clump",
+    "B": "minecraft:trial_key",
+    "C": "minecraft:glistering_melon_slice",
+    "T": "bunnys-better-displays:orange_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:peach_name_tag"
+  }
+}

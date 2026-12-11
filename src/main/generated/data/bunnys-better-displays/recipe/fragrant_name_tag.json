@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:phantom_membrane",
+    "B": "minecraft:dragon_breath",
+    "C": "minecraft:emerald",
+    "T": "bunnys-better-displays:pink_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:fragrant_name_tag"
+  }
+}

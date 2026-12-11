@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:fermented_spider_eye",
+    "B": "minecraft:ominous_bottle",
+    "C": "minecraft:weeping_vines",
+    "T": "bunnys-better-displays:black_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:cataclysm_name_tag"
+  }
+}

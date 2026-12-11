@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:prismarine_shard",
+    "B": "minecraft:nautilus_shell",
+    "C": "minecraft:prismarine_crystals",
+    "T": "bunnys-better-displays:light_blue_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:aquamarine_name_tag"
+  }
+}

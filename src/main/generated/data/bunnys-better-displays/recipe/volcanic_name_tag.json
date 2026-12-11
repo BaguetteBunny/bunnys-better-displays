@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:redstone",
+    "B": "minecraft:music_disc_lava_chicken",
+    "C": "minecraft:obsidian",
+    "T": "bunnys-better-displays:red_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:volcanic_name_tag"
+  }
+}

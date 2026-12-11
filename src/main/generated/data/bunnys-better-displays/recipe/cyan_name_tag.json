@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "colored_name_tag",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:diamond",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:cyan_name_tag"
+  }
+}

@@ -1,6 +1,7 @@
 package net.bunny.betterdisplays;
 
 import net.bunny.betterdisplays.datagen.ModModelProvider;
+import net.bunny.betterdisplays.datagen.ModRecipeProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -10,5 +11,6 @@ public class BunnysBetterDisplaysDataGenerator implements DataGeneratorEntrypoin
 		var pack = fabricDataGenerator.createPack();
 
 		pack.addProvider(ModModelProvider::new);
+		pack.addProvider(ModRecipeProvider::new);
 	}
 }

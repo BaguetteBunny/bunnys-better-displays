@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glow_ink_sac",
+    "bunnys-better-displays:small_glow_item_frame"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:small_glow_item_frame"
+  }
+}

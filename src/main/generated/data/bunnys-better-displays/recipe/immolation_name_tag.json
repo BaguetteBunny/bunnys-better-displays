@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:magma_cream",
+    "B": "minecraft:goat_horn",
+    "C": "minecraft:blaze_powder",
+    "T": "bunnys-better-displays:brown_name_tag"
+  },
+  "pattern": [
+    "ABA",
+    "CTC",
+    "ACA"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:immolation_name_tag"
+  }
+}
