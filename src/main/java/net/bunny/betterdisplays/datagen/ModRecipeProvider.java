@@ -139,7 +139,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('B', top)
                         .define('C', side)
                         .define('T', tag)
-                        .unlockedBy(getHasName(tag), has(tag))
+                        .unlockedBy(getHasName(corner), has(corner))
                         .group("gradient_name_tag")
                         .save(output);
             }

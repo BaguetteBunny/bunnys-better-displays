@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_pink_name_tag": {
+    "has_phantom_membrane": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:pink_name_tag"
+            "items": "minecraft:phantom_membrane"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_pink_name_tag"
+      "has_phantom_membrane"
     ]
   ],
   "rewards": {

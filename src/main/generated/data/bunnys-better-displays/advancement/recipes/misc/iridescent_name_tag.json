@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_blue_name_tag": {
+    "has_glow_ink_sac": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:blue_name_tag"
+            "items": "minecraft:glow_ink_sac"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_blue_name_tag"
+      "has_glow_ink_sac"
     ]
   ],
   "rewards": {

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_brown_name_tag": {
+    "has_magma_cream": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:brown_name_tag"
+            "items": "minecraft:magma_cream"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_brown_name_tag"
+      "has_magma_cream"
     ]
   ],
   "rewards": {

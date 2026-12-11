@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_orange_name_tag": {
+    "has_resin_clump": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:orange_name_tag"
+            "items": "minecraft:resin_clump"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_orange_name_tag"
+      "has_resin_clump"
     ]
   ],
   "rewards": {

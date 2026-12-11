@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_magenta_name_tag": {
+    "has_pink_petals": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:magenta_name_tag"
+            "items": "minecraft:pink_petals"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_magenta_name_tag"
+      "has_pink_petals"
     ]
   ],
   "rewards": {

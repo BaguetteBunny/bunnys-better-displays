@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
+  "group": "gradient_name_tag",
   "key": {
     "A": "minecraft:disc_fragment_5",
     "B": "minecraft:dried_ghast",

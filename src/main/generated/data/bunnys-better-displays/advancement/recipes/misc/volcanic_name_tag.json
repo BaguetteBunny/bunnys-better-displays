@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_red_name_tag": {
+    "has_redstone": {
       "conditions": {
         "items": [
           {
-            "items": "bunnys-better-displays:red_name_tag"
+            "items": "minecraft:redstone"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_red_name_tag"
+      "has_redstone"
     ]
   ],
   "rewards": {

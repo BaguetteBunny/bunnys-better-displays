@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
+  "group": "gradient_name_tag",
   "key": {
     "A": "minecraft:fermented_spider_eye",
     "B": "minecraft:ominous_bottle",

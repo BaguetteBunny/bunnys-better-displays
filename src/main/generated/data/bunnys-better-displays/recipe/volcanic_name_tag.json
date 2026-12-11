@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
+  "group": "gradient_name_tag",
   "key": {
     "A": "minecraft:redstone",
     "B": "minecraft:music_disc_lava_chicken",

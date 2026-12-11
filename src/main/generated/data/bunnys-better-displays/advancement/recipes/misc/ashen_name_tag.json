@@ -1,27 +1,27 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_gray_name_tag": {
-      "conditions": {
-        "items": [
-          {
-            "items": "bunnys-better-displays:gray_name_tag"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_the_recipe": {
       "conditions": {
         "recipe": "bunnys-better-displays:ashen_name_tag"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wind_charge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wind_charge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "has_gray_name_tag"
+      "has_wind_charge"
     ]
   ],
   "rewards": {
