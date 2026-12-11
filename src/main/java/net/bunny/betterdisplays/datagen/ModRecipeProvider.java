@@ -3,23 +3,37 @@ package net.bunny.betterdisplays.datagen;
 import net.bunny.betterdisplays.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.StonecutterRecipe;
 import org.jspecify.annotations.NonNull;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
+    private static final Set<String> UNPLACEABLE = Set.of("earth", "fire", "water", "wind");
+
     public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+    protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider registries, @NonNull RecipeOutput output) {
         return new RecipeProvider(registries, output) {
             @Override
             public void buildRecipes() {
@@ -28,7 +42,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 buildArmorStandRecipes();
                 buildColoredNameTagRecipes();
                 buildGradientNameTagRecipes();
+                buildPaintingStonecutting();
+            }
 
+            public void buildPaintingStonecutting() {
+                registries.lookupOrThrow(Registries.PAINTING_VARIANT)
+                        .listElements()
+                        .filter(variant -> {
+                            Identifier id = variant.unwrapKey().orElseThrow().identifier();
+                            return !(id.getNamespace().equals("minecraft") && UNPLACEABLE.contains(id.getPath()));
+                        })
+                        .forEach(this::paintingRecipe);
             }
 
             public void buildItemFrameRecipes() {
@@ -144,6 +168,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("gradient_name_tag")
                         .save(output);
             }
+
+            private void paintingRecipe(Holder<PaintingVariant> variant) {
+                Identifier variantId = variant.unwrapKey().orElseThrow().identifier();
+
+                ItemStackTemplate result = new ItemStackTemplate(
+                        Items.PAINTING,
+                        DataComponentPatch.builder()
+                                .set(DataComponents.PAINTING_VARIANT, variant)
+                                .build());
+
+                ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath("bunnys-better-displays",
+                                "painting_" + variantId.getNamespace() + "_" + variantId.getPath() + "_from_stonecutting"));
+
+                Recipe<?> recipe = new StonecutterRecipe(new Recipe.CommonInfo(true), Ingredient.of(Items.PAINTING), result);
+                output.accept(key, recipe, null);
+            }
+
         };
     }
 

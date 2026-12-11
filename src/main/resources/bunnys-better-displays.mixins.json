@@ -16,5 +16,9 @@
 	},
 	"overwrites": {
 		"requireAnnotations": true
-	}
+	},
+	"client": [
+		"AbstractContainerScreenMixin",
+		"StonecutterScreenMixin"
+	]
 }
