@@ -1,8 +1,45 @@
 {
   "title.bunnys-better-displays.config": "Better Displays Config",
-  "category.bunnys-better-displays.general": "General",
+  "category.bunnys-better-displays.armorstand": "Armor Stand",
+  "category.bunnys-better-displays.itemframe": "Item Frame",
+  "category.bunnys-better-displays.nametag": "Name Tag",
+  "category.bunnys-better-displays.painting": "Painting",
+  "category.bunnys-better-displays.sign": "Sign",
+
+  "option.bunnys-better-displays.allowArmorStandSwapAllItems": "Allow Armor Stand Equipment Swapping",
+  "option.bunnys-better-displays.allowArmorStandSwapAllItems.tooltip": "Crouch + Right Click holding Nothing to swap your equipment with the armor stand's equipment",
+  "option.bunnys-better-displays.allowArmorStandHaveArms": "Allow Armor Stands Having Arms",
+  "option.bunnys-better-displays.allowArmorStandHaveArms.tooltip": "Crouch + Right Click holding a Stick to give the armor stand arms.",
+  "option.bunnys-better-displays.allowArmorStandsTurnInvisible": "Allow Invisible Armor Stands",
+  "option.bunnys-better-displays.allowArmorStandsTurnInvisible.tooltip": "Crouch + Right Click holding a Phantom Membrane to turn the armor stand invisible.",
+  "option.bunnys-better-displays.darkenInvisibleAndEmptyArmorStands": "Darken Invisible Armor Stands That Are Empty",
+  "option.bunnys-better-displays.darkenInvisibleAndEmptyArmorStands.tooltip": "Invisible armor stands will be visible and darker only when they do not hold any items",
+
   "option.bunnys-better-displays.disableItemFrameInteractionIfChest": "Disable Item Frame Interaction On Chests",
   "option.bunnys-better-displays.disableItemFrameInteractionIfChest.tooltip": "Clicking an item frame attached to a chest opens the chest instead of rotating the item. Sneak to interact with the item frame.",
+  "option.bunnys-better-displays.allowItemFramesTurnInvisible": "Allow Invisible Item Frames",
+  "option.bunnys-better-displays.allowItemFramesTurnInvisible.tooltip": "Crouch + Right Click holding a Phantom Membrane to turn the item frame invisible.",
+  "option.bunnys-better-displays.darkenInvisibleAndEmptyItemFrames": "Darken Invisible Item Frames That Are Empty",
+  "option.bunnys-better-displays.darkenInvisibleAndEmptyItemFrames.tooltip": "Invisible item frames will be visible and darker only when they do not hold any items",
+
+  "option.bunnys-better-displays.allowBoldNameTag": "Allow Bold Name Tag",
+  "option.bunnys-better-displays.allowBoldNameTag.tooltip": "Combine a name tag with an ink sack in the anvil to make the name bolder.",
+  "option.bunnys-better-displays.allowItalicNameTag": "Allow Italic Name Tag",
+  "option.bunnys-better-displays.allowItalicNameTag.tooltip": "Combine a name tag with a ghast tear in the anvil to make the name italic.",
+  "option.bunnys-better-displays.allowObfuscatedNameTag": "Allow Obfuscated Name Tag",
+  "option.bunnys-better-displays.allowObfuscatedNameTag.tooltip": "Combine a name tag with a curse in the anvil to make the name obfuscated.",
+
+  "option.bunnys-better-displays.allowPaintingPreviewInStonecutter": "Allow Painting Preview In Stonecutter",
+  "option.bunnys-better-displays.allowPaintingPreviewInStonecutter.tooltip": "Right Click a painting in a stonecutter to look at the image of the painting",
+
+  "option.bunnys-better-displays.allowBoldSign": "Allow Bold Sign",
+  "option.bunnys-better-displays.allowBoldSign.tooltip": "Right Click a sign with an ink sack to make the text bolder.",
+  "option.bunnys-better-displays.allowItalicSign": "Allow Italic Sign",
+  "option.bunnys-better-displays.allowItalicSign.tooltip": "Right Click a sign with a ghast tear to make the text italic.",
+  "option.bunnys-better-displays.allowObfuscatedSign": "Allow Obfuscated Sign",
+  "option.bunnys-better-displays.allowObfuscatedSign.tooltip": "Right Click a sign with a curse to make the text obfuscated.",
+
+
 
   "item.bunnys-better-displays.small_item_frame": "Small Item Frame",
   "item.bunnys-better-displays.big_item_frame": "Big Item Frame",
@@ -41,6 +78,8 @@
   "item.bunnys-better-displays.iridescent_name_tag": "Iridescent Name Tag",
   "item.bunnys-better-displays.primordial_name_tag": "Primordial Name Tag",
   "item.bunnys-better-displays.ashen_name_tag": "Ashen Name Tag",
+
+
 
   "tooltip.bunnys-better-displays.format.bold": "Bold",
   "tooltip.bunnys-better-displays.format.italic": "Italic",

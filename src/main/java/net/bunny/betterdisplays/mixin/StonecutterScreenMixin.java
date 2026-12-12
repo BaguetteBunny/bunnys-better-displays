@@ -1,5 +1,6 @@
 package net.bunny.betterdisplays.mixin;
 
+import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.util.PaintingPreviewScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,7 +31,7 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreen<Sto
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void bunny$previewPainting(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-        if (!this.displayRecipes || event.button() != 1) return;
+        if (!this.displayRecipes || event.button() != 1 || !ModConfig.INSTANCE.allowPaintingPreviewInStonecutter) return;
 
         int xo = this.leftPos + 52;
         int yo = this.topPos + 14;

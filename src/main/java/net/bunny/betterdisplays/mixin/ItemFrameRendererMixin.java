@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.util.ItemFrameAccess;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.entity.ItemFrameRenderer;
@@ -28,7 +29,7 @@ public class ItemFrameRendererMixin {
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/decoration/ItemFrame;Lnet/minecraft/client/renderer/entity/state/ItemFrameRenderState;F)V", at = @At("TAIL"))
     private void bunny$revealEmptyInvisibleItemFrames(ItemFrame entity, ItemFrameRenderState state, float partialTicks, CallbackInfo ci) {
-        if (state.isInvisible && entity.getItem().isEmpty()) {
+        if (state.isInvisible && entity.getItem().isEmpty() && ModConfig.INSTANCE.darkenInvisibleAndEmptyItemFrames) {
             this.blockModelResolver.updateForItemFrame(state.frameModel, state.isGlowFrame, false);
 
             int dim_multiplier = 3;

@@ -84,13 +84,13 @@ public class ModEvents {
 
         ItemStack stack = player.getMainHandItem();
 
-        if (stack.is(Items.STICK) && !stand.showArms()) {
+        if (stack.is(Items.STICK) && !stand.showArms() && ModConfig.INSTANCE.allowArmorStandHaveArms) {
             stand.setShowArms(true);
             if (!player.hasInfiniteMaterials()) stack.shrink(1);
-        } else if (stack.is(Items.PHANTOM_MEMBRANE) && !stand.isInvisible()) {
+        } else if (stack.is(Items.PHANTOM_MEMBRANE) && !stand.isInvisible() && ModConfig.INSTANCE.allowArmorStandsTurnInvisible) {
             stand.setInvisible(true);
             if (!player.hasInfiniteMaterials()) stack.shrink(1);
-        } else {
+        } else if (ModConfig.INSTANCE.allowArmorStandSwapAllItems) {
             ItemStack playerHead  = player.getItemBySlot(EquipmentSlot.HEAD);
             ItemStack playerChest = player.getItemBySlot(EquipmentSlot.CHEST);
             ItemStack playerLegs  = player.getItemBySlot(EquipmentSlot.LEGS);
@@ -126,9 +126,9 @@ public class ModEvents {
         ItemStack stack = player.getItemInHand(hand);
         ChatFormatting format = null;
 
-        if (stack.is(Items.INK_SAC)) format = ChatFormatting.BOLD;
-        else if (stack.is(Items.GHAST_TEAR)) format = ChatFormatting.ITALIC;
-        else if (isCurseBook(stack)) format = ChatFormatting.OBFUSCATED;
+        if (stack.is(Items.INK_SAC) && ModConfig.INSTANCE.allowBoldSign) format = ChatFormatting.BOLD;
+        else if (stack.is(Items.GHAST_TEAR) && ModConfig.INSTANCE.allowItalicSign) format = ChatFormatting.ITALIC;
+        else if (isCurseBook(stack) && ModConfig.INSTANCE.allowObfuscatedSign) format = ChatFormatting.OBFUSCATED;
 
         if (format == null) return InteractionResult.PASS;
 

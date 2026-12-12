@@ -2,6 +2,7 @@ package net.bunny.betterdisplays.mixin;
 
 import net.bunny.betterdisplays.components.ModComponents;
 import net.bunny.betterdisplays.components.custom.NameTagProperties;
+import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.item.custom.ColoredNameTagItem;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.DataSlot;
@@ -31,9 +32,9 @@ public abstract class AnvilMenuMixin {
         NameTagProperties current = left.getOrDefault(ModComponents.NAME_TAG_PROPERTIES, NameTagProperties.EMPTY);
         NameTagProperties updated = null;
 
-        if (right.is(Items.INK_SAC) && !current.bold()) updated = current.withBold();
-        else if (right.is(Items.GHAST_TEAR) && !current.italic()) updated = current.withItalic();
-        else if (isCurseBook(right) && !current.obfuscated()) updated = current.withObfuscated();
+        if (right.is(Items.INK_SAC) && !current.bold() && ModConfig.INSTANCE.allowBoldNameTag) updated = current.withBold();
+        else if (right.is(Items.GHAST_TEAR) && !current.italic() && ModConfig.INSTANCE.allowItalicNameTag) updated = current.withItalic();
+        else if (isCurseBook(right) && !current.obfuscated() && ModConfig.INSTANCE.allowObfuscatedNameTag) updated = current.withObfuscated();
 
         if (updated == null) return;
 

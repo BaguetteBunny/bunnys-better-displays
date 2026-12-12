@@ -150,7 +150,7 @@ public abstract class ItemFrameMixin extends Entity implements ItemFrameAccess {
 
         // Make Invisible
         if (hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
-                && stack.is(Items.PHANTOM_MEMBRANE) && !frame.isInvisible()) {
+                && stack.is(Items.PHANTOM_MEMBRANE) && !frame.isInvisible() && ModConfig.INSTANCE.allowItemFramesTurnInvisible) {
             if (!level.isClientSide()) {
                 frame.setInvisible(true);
                 stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);

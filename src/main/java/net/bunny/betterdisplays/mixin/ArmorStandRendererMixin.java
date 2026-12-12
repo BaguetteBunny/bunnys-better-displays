@@ -1,5 +1,6 @@
 package net.bunny.betterdisplays.mixin;
 
+import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.events.ModEvents;
 import net.minecraft.client.renderer.entity.ArmorStandRenderer;
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
@@ -14,7 +15,7 @@ public class ArmorStandRendererMixin {
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/decoration/ArmorStand;Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;F)V", at = @At("TAIL"))
     private void bunny$revealIfEmpty(ArmorStand entity, ArmorStandRenderState state, float partialTicks, CallbackInfo ci) {
-        if (entity.isInvisible() && !ModEvents.hasAnyEquipment(entity)) {
+        if (entity.isInvisible() && !ModEvents.hasAnyEquipment(entity) && ModConfig.INSTANCE.darkenInvisibleAndEmptyArmorStands) {
             state.isInvisible = false;
             state.isInvisibleToPlayer = false;
 

@@ -16,7 +16,29 @@ public class ModConfig {
 
     public static final ModConfig INSTANCE = load();
 
+    // Armor Stand
+    public boolean allowArmorStandSwapAllItems = true;
+    public boolean allowArmorStandHaveArms = true;
+    public boolean allowArmorStandsTurnInvisible = true;
+    public boolean darkenInvisibleAndEmptyArmorStands = true;
+
+    // Item Frame
     public boolean disableItemFrameInteractionIfChest = true;
+    public boolean allowItemFramesTurnInvisible = true;
+    public boolean darkenInvisibleAndEmptyItemFrames = true;
+
+    // Name Tag
+    public boolean allowBoldNameTag = true;
+    public boolean allowItalicNameTag = true;
+    public boolean allowObfuscatedNameTag = true;
+
+    // Painting
+    public boolean allowPaintingPreviewInStonecutter = true;
+
+    // Sign
+    public boolean allowBoldSign = true;
+    public boolean allowItalicSign = true;
+    public boolean allowObfuscatedSign = true;
 
     private static ModConfig load() {
         if (Files.exists(PATH)) {
