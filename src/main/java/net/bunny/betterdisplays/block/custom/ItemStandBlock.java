@@ -94,7 +94,7 @@ public class ItemStandBlock extends BaseEntityBlock {
 
             if (isItemFrameEmpty && !itemStack.isEmpty()) {
                 itemStandBlockEntity.setTheItem(itemStack);
-                if (player.hasInfiniteMaterials()) itemStack.shrink(1);
+                if (!player.hasInfiniteMaterials()) itemStack.shrink(1);
                 level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
             }
 

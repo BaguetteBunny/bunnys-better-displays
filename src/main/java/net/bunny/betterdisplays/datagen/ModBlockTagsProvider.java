@@ -32,5 +32,13 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.YELLOW_ITEM_STAND)
                 .add(ModBlocks.ORANGE_ITEM_STAND)
                 .add(ModBlocks.CYAN_ITEM_STAND);
+
+        valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.STONE_PEDESTAL)
+                .add(ModBlocks.GRANITE_PEDESTAL)
+                .add(ModBlocks.ANDESITE_PEDESTAL)
+                .add(ModBlocks.DEEPSLATE_PEDESTAL)
+                .add(ModBlocks.BLACKSTONE_PEDESTAL)
+                .add(ModBlocks.DIORITE_PEDESTAL);
     }
 }

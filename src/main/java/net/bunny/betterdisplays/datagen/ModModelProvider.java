@@ -1,5 +1,6 @@
 package net.bunny.betterdisplays.datagen;
 
+import net.bunny.betterdisplays.block.ModBlocks;
 import net.bunny.betterdisplays.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -14,7 +15,12 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.STONE_PEDESTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.ANDESITE_PEDESTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.GRANITE_PEDESTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.DIORITE_PEDESTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.BLACKSTONE_PEDESTAL);
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.DEEPSLATE_PEDESTAL);
     }
 
     @Override

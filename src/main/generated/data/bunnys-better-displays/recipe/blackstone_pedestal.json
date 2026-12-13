@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "pedestal",
+  "key": {
+    "A": "minecraft:blackstone",
+    "X": "minecraft:polished_blackstone"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    "XXX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:blackstone_pedestal"
+  }
+}

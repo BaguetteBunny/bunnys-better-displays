@@ -2,6 +2,7 @@ package net.bunny.betterdisplays.block;
 
 import net.bunny.betterdisplays.BunnysBetterDisplays;
 import net.bunny.betterdisplays.block.custom.ItemStandBlock;
+import net.bunny.betterdisplays.block.custom.WeaponPedestalBlock;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,6 +52,19 @@ public class ModBlocks {
     public static final Block CYAN_ITEM_STAND = registerBlock("cyan_item_stand",
             properties -> new ItemStandBlock(properties.strength(2f).sound(SoundType.WOOD)));
 
+    public static final Block STONE_PEDESTAL = registerBlock("stone_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+    public static final Block GRANITE_PEDESTAL = registerBlock("granite_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+    public static final Block DIORITE_PEDESTAL = registerBlock("diorite_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+    public static final Block ANDESITE_PEDESTAL = registerBlock("andesite_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+    public static final Block BLACKSTONE_PEDESTAL = registerBlock("blackstone_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+    public static final Block DEEPSLATE_PEDESTAL = registerBlock("deepslate_pedestal",
+            properties -> new WeaponPedestalBlock(properties.strength(3f).sound(SoundType.STONE)));
+
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(BunnysBetterDisplays.MOD_ID, name))));
         registerBlockItem(name, toRegister);
@@ -83,6 +97,32 @@ public class ModBlocks {
             output.accept(ModBlocks.PURPLE_ITEM_STAND);
             output.accept(ModBlocks.MAGENTA_ITEM_STAND);
             output.accept(ModBlocks.PINK_ITEM_STAND);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
+            output.accept(ModBlocks.WHITE_ITEM_STAND);
+            output.accept(ModBlocks.BLACK_ITEM_STAND);
+            output.accept(ModBlocks.LIGHT_GRAY_ITEM_STAND);
+            output.accept(ModBlocks.GRAY_ITEM_STAND);
+            output.accept(ModBlocks.BROWN_ITEM_STAND);
+            output.accept(ModBlocks.RED_ITEM_STAND);
+            output.accept(ModBlocks.ORANGE_ITEM_STAND);
+            output.accept(ModBlocks.YELLOW_ITEM_STAND);
+            output.accept(ModBlocks.LIME_ITEM_STAND);
+            output.accept(ModBlocks.GREEN_ITEM_STAND);
+            output.accept(ModBlocks.CYAN_ITEM_STAND);
+            output.accept(ModBlocks.LIGHT_BLUE_ITEM_STAND);
+            output.accept(ModBlocks.BLUE_ITEM_STAND);
+            output.accept(ModBlocks.PURPLE_ITEM_STAND);
+            output.accept(ModBlocks.MAGENTA_ITEM_STAND);
+            output.accept(ModBlocks.PINK_ITEM_STAND);
+
+            output.accept(ModBlocks.STONE_PEDESTAL);
+            output.accept(ModBlocks.GRANITE_PEDESTAL);
+            output.accept(ModBlocks.DIORITE_PEDESTAL);
+            output.accept(ModBlocks.ANDESITE_PEDESTAL);
+            output.accept(ModBlocks.BLACKSTONE_PEDESTAL);
+            output.accept(ModBlocks.DEEPSLATE_PEDESTAL);
         });
     }
 }

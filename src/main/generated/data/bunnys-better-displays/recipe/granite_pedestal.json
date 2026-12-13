@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "pedestal",
+  "key": {
+    "A": "minecraft:granite",
+    "X": "minecraft:polished_granite"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    "XXX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:granite_pedestal"
+  }
+}

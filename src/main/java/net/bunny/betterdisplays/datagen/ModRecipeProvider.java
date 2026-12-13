@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
@@ -47,6 +48,64 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 buildGradientNameTagRecipes();
                 buildPaintingStonecutting();
                 buildItemStandRecipes();
+                buildPedestalRecipes();
+            }
+
+            public void buildPedestalRecipes() {
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STONE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.COBBLESTONE)
+                        .define('X', Blocks.STONE)
+                        .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
+                        .group("pedestal")
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRANITE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.GRANITE)
+                        .define('X', Blocks.POLISHED_GRANITE)
+                        .unlockedBy(getHasName(Items.POLISHED_GRANITE), has(Items.POLISHED_GRANITE))
+                        .group("pedestal")
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DIORITE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.DIORITE)
+                        .define('X', Blocks.POLISHED_DIORITE)
+                        .unlockedBy(getHasName(Items.POLISHED_DIORITE), has(Items.POLISHED_DIORITE))
+                        .group("pedestal")
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ANDESITE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.ANDESITE)
+                        .define('X', Blocks.POLISHED_ANDESITE)
+                        .unlockedBy(getHasName(Items.POLISHED_ANDESITE), has(Items.POLISHED_ANDESITE))
+                        .group("pedestal")
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACKSTONE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.BLACKSTONE)
+                        .define('X', Blocks.POLISHED_BLACKSTONE)
+                        .unlockedBy(getHasName(Items.POLISHED_BLACKSTONE), has(Items.POLISHED_BLACKSTONE))
+                        .group("pedestal")
+                        .save(output);
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DEEPSLATE_PEDESTAL)
+                        .pattern("   ")
+                        .pattern(" A ")
+                        .pattern("XXX")
+                        .define('A', Blocks.DEEPSLATE)
+                        .define('X', Blocks.POLISHED_DEEPSLATE)
+                        .unlockedBy(getHasName(Items.POLISHED_DEEPSLATE), has(Items.POLISHED_DEEPSLATE))
+                        .group("pedestal")
+                        .save(output);
             }
 
             public void buildPaintingStonecutting() {

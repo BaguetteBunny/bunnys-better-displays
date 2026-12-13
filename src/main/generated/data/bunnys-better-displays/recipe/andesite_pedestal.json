@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "pedestal",
+  "key": {
+    "A": "minecraft:andesite",
+    "X": "minecraft:polished_andesite"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    "XXX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:andesite_pedestal"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "pedestal",
+  "key": {
+    "A": "minecraft:diorite",
+    "X": "minecraft:polished_diorite"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    "XXX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:diorite_pedestal"
+  }
+}

@@ -96,7 +96,12 @@
   "block.bunnys-better-displays.orange_item_stand": "Orange Item Stand",
   "block.bunnys-better-displays.cyan_item_stand": "Cyan Item Stand",
 
-
+  "block.bunnys-better-displays.stone_pedestal": "Stone Pedestal",
+  "block.bunnys-better-displays.granite_pedestal": "Granite Pedestal",
+  "block.bunnys-better-displays.andesite_pedestal": "Andesite Pedestal",
+  "block.bunnys-better-displays.diorite_pedestal": "Diorite Pedestal",
+  "block.bunnys-better-displays.blackstone_pedestal": "Blackstone Pedestal",
+  "block.bunnys-better-displays.deepslate_pedestal": "Deepslate Pedestal",
 
   "tooltip.bunnys-better-displays.format.bold": "Bold",
   "tooltip.bunnys-better-displays.format.italic": "Italic",

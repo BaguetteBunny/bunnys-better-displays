@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "pedestal",
+  "key": {
+    "A": "minecraft:deepslate",
+    "X": "minecraft:polished_deepslate"
+  },
+  "pattern": [
+    "   ",
+    " A ",
+    "XXX"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:deepslate_pedestal"
+  }
+}
