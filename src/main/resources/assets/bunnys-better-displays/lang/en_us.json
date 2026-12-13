@@ -79,6 +79,23 @@
   "item.bunnys-better-displays.primordial_name_tag": "Primordial Name Tag",
   "item.bunnys-better-displays.ashen_name_tag": "Ashen Name Tag",
 
+  "block.bunnys-better-displays.red_item_stand": "Red Item Stand",
+  "block.bunnys-better-displays.white_item_stand": "White Item Stand",
+  "block.bunnys-better-displays.black_item_stand": "Black Item Stand",
+  "block.bunnys-better-displays.gray_item_stand": "Gray Item Stand",
+  "block.bunnys-better-displays.light_gray_item_stand": "Light Gray Item Stand",
+  "block.bunnys-better-displays.blue_item_stand": "Blue Item Stand",
+  "block.bunnys-better-displays.light_blue_item_stand": "Light Blue Item Stand",
+  "block.bunnys-better-displays.pink_item_stand": "Pink Item Stand",
+  "block.bunnys-better-displays.purple_item_stand": "Purple Item Stand",
+  "block.bunnys-better-displays.magenta_item_stand": "Magenta Item Stand",
+  "block.bunnys-better-displays.green_item_stand": "Green Item Stand",
+  "block.bunnys-better-displays.lime_item_stand": "Lime Item Stand",
+  "block.bunnys-better-displays.brown_item_stand": "Brown Item Stand",
+  "block.bunnys-better-displays.yellow_item_stand": "Yellow Item Stand",
+  "block.bunnys-better-displays.orange_item_stand": "Orange Item Stand",
+  "block.bunnys-better-displays.cyan_item_stand": "Cyan Item Stand",
+
 
 
   "tooltip.bunnys-better-displays.format.bold": "Bold",

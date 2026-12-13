@@ -18,6 +18,9 @@
 		"main": [
 			"net.bunny.betterdisplays.BunnysBetterDisplays"
 		],
+		"client": [
+			"net.bunny.betterdisplays.BunnysBetterDisplaysClient"
+		],
 		"fabric-datagen": [
 			"net.bunny.betterdisplays.BunnysBetterDisplaysDataGenerator"
 		],

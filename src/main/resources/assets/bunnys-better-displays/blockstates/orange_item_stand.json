@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "has_glass_box=false": { "model": "bunnys-better-displays:block/orange_item_stand" },
+    "has_glass_box=true":  { "model": "bunnys-better-displays:block/orange_glass_item_stand" }
+  }
+}

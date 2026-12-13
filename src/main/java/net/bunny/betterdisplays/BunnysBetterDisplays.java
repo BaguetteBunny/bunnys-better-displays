@@ -1,5 +1,7 @@
 package net.bunny.betterdisplays;
 
+import net.bunny.betterdisplays.block.ModBlockEntities;
+import net.bunny.betterdisplays.block.ModBlocks;
 import net.bunny.betterdisplays.components.ModComponents;
 import net.bunny.betterdisplays.events.ModEvents;
 import net.bunny.betterdisplays.item.ModItems;
@@ -18,5 +20,7 @@ public class BunnysBetterDisplays implements ModInitializer {
 		ModItems.registerModItems();
 
 		ModEvents.register();
+		ModBlocks.registerModBlocks();
+		ModBlockEntities.registerBlockEntities();
 	}
 }

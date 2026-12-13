@@ -1,5 +1,6 @@
 package net.bunny.betterdisplays.datagen;
 
+import net.bunny.betterdisplays.block.ModBlocks;
 import net.bunny.betterdisplays.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -13,6 +14,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
+import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
@@ -43,6 +46,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 buildColoredNameTagRecipes();
                 buildGradientNameTagRecipes();
                 buildPaintingStonecutting();
+                buildItemStandRecipes();
             }
 
             public void buildPaintingStonecutting() {
@@ -145,6 +149,25 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 gradientTagRecipe(ModItems.ASHEN_NAME_TAG, ModItems.GRAY_NAME_TAG, Items.WIND_CHARGE, Items.NETHER_STAR, Items.GUNPOWDER);
             }
 
+            public void buildItemStandRecipes() {
+                itemStandRecipe(ModBlocks.WHITE_ITEM_STAND, Items.WHITE_CARPET);
+                itemStandRecipe(ModBlocks.BLACK_ITEM_STAND, Items.BLACK_CARPET);
+                itemStandRecipe(ModBlocks.LIGHT_GRAY_ITEM_STAND, Items.LIGHT_GRAY_CARPET);
+                itemStandRecipe(ModBlocks.GRAY_ITEM_STAND, Items.GRAY_CARPET);
+                itemStandRecipe(ModBlocks.BROWN_ITEM_STAND, Items.BROWN_CARPET);
+                itemStandRecipe(ModBlocks.RED_ITEM_STAND, Items.RED_CARPET);
+                itemStandRecipe(ModBlocks.ORANGE_ITEM_STAND, Items.ORANGE_CARPET);
+                itemStandRecipe(ModBlocks.YELLOW_ITEM_STAND, Items.YELLOW_CARPET);
+                itemStandRecipe(ModBlocks.LIME_ITEM_STAND, Items.LIME_CARPET);
+                itemStandRecipe(ModBlocks.GREEN_ITEM_STAND, Items.GREEN_CARPET);
+                itemStandRecipe(ModBlocks.CYAN_ITEM_STAND, Items.CYAN_CARPET);
+                itemStandRecipe(ModBlocks.LIGHT_BLUE_ITEM_STAND, Items.LIGHT_BLUE_CARPET);
+                itemStandRecipe(ModBlocks.BLUE_ITEM_STAND, Items.BLUE_CARPET);
+                itemStandRecipe(ModBlocks.PURPLE_ITEM_STAND, Items.PURPLE_CARPET);
+                itemStandRecipe(ModBlocks.MAGENTA_ITEM_STAND, Items.MAGENTA_CARPET);
+                itemStandRecipe(ModBlocks.PINK_ITEM_STAND, Items.PINK_CARPET);
+            }
+
             private void nameTagRecipe(Item nameTag, Item dye) {
                 shapeless(RecipeCategory.MISC, nameTag)
                         .requires(Items.PAPER)
@@ -186,6 +209,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 output.accept(key, recipe, null);
             }
 
+            private void itemStandRecipe(Block stand, Item carpet) {
+                shaped(RecipeCategory.DECORATIONS, stand)
+                        .pattern("P")
+                        .pattern("C")
+                        .define('P', ItemTags.WOODEN_PRESSURE_PLATES)
+                        .define('C', carpet)
+                        .unlockedBy(getHasName(carpet), has(carpet))
+                        .group("colored_item_stand")
+                        .save(output);
+            }
         };
     }
 

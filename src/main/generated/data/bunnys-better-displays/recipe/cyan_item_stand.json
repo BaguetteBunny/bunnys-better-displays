@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "colored_item_stand",
+  "key": {
+    "C": "minecraft:cyan_carpet",
+    "P": "#minecraft:wooden_pressure_plates"
+  },
+  "pattern": [
+    "P",
+    "C"
+  ],
+  "result": {
+    "id": "bunnys-better-displays:cyan_item_stand"
+  }
+}

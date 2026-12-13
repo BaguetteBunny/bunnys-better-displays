@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cyan_carpet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cyan_carpet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bunnys-better-displays:cyan_item_stand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cyan_carpet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bunnys-better-displays:cyan_item_stand"
+    ]
+  }
+}

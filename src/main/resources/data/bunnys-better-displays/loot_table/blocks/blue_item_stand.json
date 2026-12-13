@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "bunnys-better-displays:blue_item_stand" }],
+      "conditions": [{ "condition": "minecraft:survives_explosion" }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "minecraft:glass" }],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "bunnys-better-displays:blue_item_stand",
+          "properties": { "has_glass_box": "true" }
+        }
+      ]
+    }
+  ]
+}
