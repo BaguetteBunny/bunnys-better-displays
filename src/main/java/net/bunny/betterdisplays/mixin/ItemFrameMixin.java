@@ -135,6 +135,12 @@ public abstract class ItemFrameMixin extends Entity implements ItemFrameAccess {
         BlockPos chestPos = frame.getPos().relative(frame.getDirection().getOpposite());
         BlockState state = level.getBlockState(chestPos);
 
+        // Prevent Map entering in Big Item Frame
+        if (this.bunny$getItemScale() > 0.1F && frame.getItem().isEmpty() && stack.is(Items.FILLED_MAP)) {
+            cir.setReturnValue(InteractionResult.FAIL);
+            return;
+        }
+
         // Disable Open if Chest
         if (!frame.getItem().isEmpty() && !player.isShiftKeyDown() && bunny$isChest(state.getBlock())
                 && ModConfig.INSTANCE.disableItemFrameInteractionIfChest) {
