@@ -78,19 +78,14 @@ public class ColoredNameTagItem extends NameTagItem {
         int[] second = intToRGB(secondColor);
         int length = textStr.length();
 
-        double rStep = (second[0] - first[0]) / (double) length;
-        double gStep = (second[1] - first[1]) / (double) length;
-        double bStep = (second[2] - first[2]) / (double) length;
-
-        int[] current = first.clone();
-        MutableComponent result = colorize(Component.literal(String.valueOf(textStr.charAt(0))), firstColor);
-
-        for (int i = 1; i < length; i++) {
-            current[0] = (int) (current[0] + rStep);
-            current[1] = (int) (current[1] + gStep);
-            current[2] = (int) (current[2] + bStep);
-
-            result.append(colorize(Component.literal(String.valueOf(textStr.charAt(i))), RGBtoInt(current)));
+        MutableComponent result = Component.empty();
+        for (int i = 0; i < length; i++) {
+            double t = length == 1 ? 0 : i / (double) (length - 1);
+            int[] rgb = new int[3];
+            for (int c = 0; c < 3; c++) {
+                rgb[c] = (int) Math.round(first[c] + (second[c] - first[c]) * t);
+            }
+            result.append(colorize(Component.literal(String.valueOf(textStr.charAt(i))), RGBtoInt(rgb)));
         }
         return result;
     }
