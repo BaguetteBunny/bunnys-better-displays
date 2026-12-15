@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 
 public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerSingleItem.BlockContainerSingleItem {
     public NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
-    public boolean shouldRotate = false;
+    public Integer rotation = 0;
 
     public WeaponPedestalBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.WEAPON_PEDESTAL_BE, worldPosition, blockState);
@@ -52,7 +52,7 @@ public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerS
     }
 
     public void rotate() {
-        this.shouldRotate = !this.shouldRotate;
+        this.rotation = (this.rotation + 1) % 8;
         setChanged();
     }
 
@@ -61,14 +61,14 @@ public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerS
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, this.inventory);
-        output.putBoolean("ShouldRotate", this.shouldRotate);
+        output.putInt("ShouldRotate", this.rotation);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, this.inventory);
-        this.shouldRotate = input.getBooleanOr("ShouldRotate", false);
+        this.rotation = input.getIntOr("ShouldRotate", 0);
     }
 
     // BE Sync Methods

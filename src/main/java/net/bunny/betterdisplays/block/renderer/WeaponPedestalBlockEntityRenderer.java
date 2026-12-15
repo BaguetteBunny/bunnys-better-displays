@@ -30,7 +30,7 @@ public class WeaponPedestalBlockEntityRenderer implements BlockEntityRenderer<We
     public void extractRenderState(WeaponPedestalBlockEntity blockEntity, WeaponPedestalBlockEntityRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 
         state.level = blockEntity.getLevel();
-        state.isRotated = blockEntity.shouldRotate;
+        state.rotation = blockEntity.rotation;
 
         itemModelResolver.updateForTopItem(state.itemStackRenderState, blockEntity.getTheItem(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
     }
@@ -41,12 +41,20 @@ public class WeaponPedestalBlockEntityRenderer implements BlockEntityRenderer<We
 
         poseStack.translate(0.5f, 0.6f, 0.5f);
 
-        if (state.isRotated) {
-            poseStack.mulPose(Axis.XN.rotationDegrees(90f));
+        if (state.rotation == 0 || state.rotation == 4) {
             poseStack.mulPose(Axis.YN.rotationDegrees(-90f));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(135f));
+            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
+        } else if (state.rotation == 2 || state.rotation == 6) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
+        } else if (state.rotation == 3 || state.rotation == 7) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+            poseStack.mulPose(Axis.YN.rotationDegrees(-45f));
+            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
         } else {
             poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+            poseStack.mulPose(Axis.YN.rotationDegrees(45f));
             poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
         }
 
