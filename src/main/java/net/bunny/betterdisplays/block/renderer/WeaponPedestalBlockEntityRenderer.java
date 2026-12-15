@@ -31,6 +31,7 @@ public class WeaponPedestalBlockEntityRenderer implements BlockEntityRenderer<We
 
         state.level = blockEntity.getLevel();
         state.rotation = blockEntity.rotation;
+        state.extraDepth = blockEntity.extraDepth;
 
         itemModelResolver.updateForTopItem(state.itemStackRenderState, blockEntity.getTheItem(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
     }
@@ -39,24 +40,11 @@ public class WeaponPedestalBlockEntityRenderer implements BlockEntityRenderer<We
     public void submit(WeaponPedestalBlockEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
 
-        poseStack.translate(0.5f, 0.6f, 0.5f);
+        poseStack.translate(0.5f, 0.6f - state.extraDepth, 0.5f);
 
-        if (state.rotation == 0 || state.rotation == 4) {
-            poseStack.mulPose(Axis.YN.rotationDegrees(-90f));
-            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
-        } else if (state.rotation == 2 || state.rotation == 6) {
-            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
-        } else if (state.rotation == 3 || state.rotation == 7) {
-            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
-            poseStack.mulPose(Axis.YN.rotationDegrees(-45f));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
-        } else {
-            poseStack.mulPose(Axis.XP.rotationDegrees(180f));
-            poseStack.mulPose(Axis.YN.rotationDegrees(45f));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
-        }
+        poseStack.mulPose(Axis.YN.rotationDegrees(-90f + state.rotation * 45));
+        poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+        poseStack.mulPose(Axis.ZN.rotationDegrees(45f));
 
         poseStack.scale(0.75f, 0.75f, 0.75f);
 

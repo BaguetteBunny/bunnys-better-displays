@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerSingleItem.BlockContainerSingleItem {
     public NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
     public Integer rotation = 0;
+    public Float extraDepth = 0f;
 
     public WeaponPedestalBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.WEAPON_PEDESTAL_BE, worldPosition, blockState);
@@ -40,6 +42,10 @@ public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerS
     public void setTheItem(ItemStack itemStack) {
         setChanged();
         inventory.set(0, itemStack.copyWithCount(1));
+
+        if (getTheItem().is(ItemTags.AXES) || getTheItem().is(ItemTags.MACE_ENCHANTABLE)) this.extraDepth = 0.1f;
+        else if (getTheItem().is(ItemTags.TRIDENT_ENCHANTABLE) || getTheItem().is(ItemTags.PICKAXES)) this.extraDepth = 0.075f;
+        else if (getTheItem().is(ItemTags.SPEARS) || getTheItem().is(ItemTags.SHOVELS) || getTheItem().is(ItemTags.HOES)) this.extraDepth = 0.05f;
     }
 
     @Override
@@ -62,6 +68,7 @@ public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerS
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, this.inventory);
         output.putInt("ShouldRotate", this.rotation);
+        output.putFloat("ExtraDepth", this.extraDepth);
     }
 
     @Override
@@ -69,6 +76,7 @@ public class WeaponPedestalBlockEntity extends BlockEntity implements ContainerS
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, this.inventory);
         this.rotation = input.getIntOr("ShouldRotate", 0);
+        this.extraDepth = input.getFloatOr("ExtraDepth", 0f);
     }
 
     // BE Sync Methods

@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 public class WeaponPedestalBlockEntityRenderState extends BlockEntityRenderState {
     public Level level;
     public Integer rotation;
+    public Float extraDepth;
 
     final ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
 }
