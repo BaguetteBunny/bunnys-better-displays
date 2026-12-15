@@ -6,11 +6,8 @@
     "AnvilMenuMixin",
     "ArmorStandInvoker",
     "ArmorStandMixin",
-    "ArmorStandRendererMixin",
     "BlockEntityMixin",
     "ItemFrameMixin",
-    "ItemFrameRendererMixin",
-    "ItemFrameRenderStateMixin",
     "SignBlockEntityMixin"
   ],
   "injectors": {
@@ -22,6 +19,9 @@
   "client": [
     "AbstractContainerScreenMixin",
     "AbstractSignRendererMixin",
+    "ArmorStandRendererMixin",
+    "ItemFrameRendererMixin",
+    "ItemFrameRenderStateMixin",
     "SignRenderStateMixin",
     "StonecutterScreenMixin"
   ]
