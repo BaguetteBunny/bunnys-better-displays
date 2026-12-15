@@ -36,6 +36,7 @@ public class ModConfig {
     public boolean allowPaintingPreviewInStonecutter = true;
 
     // Sign
+    public boolean allowHangingSignEquipItems = true;
     public boolean allowBoldSign = true;
     public boolean allowItalicSign = true;
     public boolean allowObfuscatedSign = true;

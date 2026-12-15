@@ -32,6 +32,8 @@
   "option.bunnys-better-displays.allowPaintingPreviewInStonecutter": "Allow Painting Preview In Stonecutter",
   "option.bunnys-better-displays.allowPaintingPreviewInStonecutter.tooltip": "Right Click a painting in a stonecutter to look at the image of the painting",
 
+  "option.bunnys-better-displays.allowHangingSignEquipItems": "Allow Hanging Signs To Equip Items",
+  "option.bunnys-better-displays.allowHangingSignEquipItems.tooltip": "Crouch + Right Click a hanging sign with any item to display it.",
   "option.bunnys-better-displays.allowBoldSign": "Allow Bold Sign",
   "option.bunnys-better-displays.allowBoldSign.tooltip": "Right Click a sign with an ink sack to make the text bolder.",
   "option.bunnys-better-displays.allowItalicSign": "Allow Italic Sign",

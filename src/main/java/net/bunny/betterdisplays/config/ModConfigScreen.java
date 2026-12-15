@@ -109,6 +109,11 @@ public class ModConfigScreen {
 
         // Sign
         makeBooleanConfig(sign, entries,
+                "allowHangingSignEquipItems",
+                config.allowHangingSignEquipItems,
+                true,
+                value -> config.allowHangingSignEquipItems = value);
+        makeBooleanConfig(sign, entries,
                 "allowBoldSign",
                 config.allowBoldSign,
                 true,

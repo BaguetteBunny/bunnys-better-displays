@@ -47,7 +47,7 @@ public class ModEvents {
     }
 
     private static InteractionResult changeHangingSignItem(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || !ModConfig.INSTANCE.allowHangingSignEquipItems) return InteractionResult.PASS;
         if (!(level.getBlockEntity(hit.getBlockPos()) instanceof HangingSignBlockEntity sign)) return InteractionResult.PASS;
 
         SignItemAccess access = (SignItemAccess) sign;

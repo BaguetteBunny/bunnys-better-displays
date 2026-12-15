@@ -2,6 +2,7 @@ package net.bunny.betterdisplays.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.util.SignItemAccess;
 import net.bunny.betterdisplays.util.SignRenderItemAccess;
 import net.minecraft.client.Minecraft;
@@ -64,9 +65,9 @@ public abstract class AbstractSignRendererMixin {
                 .translation(0.5F, 0.9375F, 0.5F)
                 .rotate(Axis.YP.rotationDegrees(-access.bunny$getAngle()))
                 .translate(0.0F, -0.3125F, 0.0F));
-        poseStack.translate(0.0F, -0.3125F, 0.0F); // center of the board
+        poseStack.translate(0.0F, -0.3125F, 0.0F);
 
-        for (int side = 0; side < 2; side++) { // front, then back
+        for (int side = 0; side < 2; side++) {
             poseStack.pushPose();
             if (side == 1) poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             poseStack.translate(0.0F, 0.0F, 0.08F);
