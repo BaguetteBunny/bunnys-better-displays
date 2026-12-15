@@ -4,6 +4,7 @@ import net.bunny.betterdisplays.components.ModComponents;
 import net.bunny.betterdisplays.components.custom.NameTagProperties;
 import net.bunny.betterdisplays.config.ModConfig;
 import net.bunny.betterdisplays.item.custom.ColoredNameTagItem;
+import net.bunny.betterdisplays.util.SignItemAccess;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -22,14 +23,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SignBlock;
+import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,9 +40,35 @@ import java.util.List;
 public class ModEvents {
     public static void register() {
         UseBlockCallback.EVENT.register(ModEvents::changeSignFormat);
+        UseBlockCallback.EVENT.register(ModEvents::changeHangingSignItem);
         UseEntityCallback.EVENT.register(ModEvents::changeArmorStand);
         UseEntityCallback.EVENT.register(ModEvents::applyNameTagFormatting);
         ItemTooltipCallback.EVENT.register(ModEvents::applyNameTagFormatTooltip);
+    }
+
+    private static InteractionResult changeHangingSignItem(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(hit.getBlockPos()) instanceof HangingSignBlockEntity sign)) return InteractionResult.PASS;
+
+        SignItemAccess access = (SignItemAccess) sign;
+        ItemStack held = player.getMainHandItem();
+        if (held.getItem() instanceof SignApplicator) return InteractionResult.PASS;
+
+        boolean hasItem = !access.bunny$getDisplayItem().isEmpty();
+        if (!hasItem && held.isEmpty()) return InteractionResult.PASS;
+
+        if (!level.isClientSide()) {
+            if (hasItem) {
+                ItemStack out = access.bunny$getDisplayItem();
+                access.bunny$setDisplayItem(ItemStack.EMPTY);
+                if (!player.getInventory().add(out)) player.drop(out, false);
+            } else {
+                access.bunny$setDisplayItem(held);
+                if (!player.hasInfiniteMaterials()) held.shrink(1);
+            }
+            level.playSound(null, hit.getBlockPos(), SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0F, hasItem ? 1.0F : 2.0F);
+        }
+        return InteractionResult.SUCCESS;
     }
 
     private static void applyNameTagFormatTooltip(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> components) {
