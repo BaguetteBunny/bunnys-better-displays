@@ -3,13 +3,13 @@
 	"id": "bunnys-better-displays",
 	"version": "${version}",
 	"name": "Bunny's Better Displays",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "\uD83D\uDC07 A vanilla plus mod changing in-game features as well as adding new features to improve the aesthetics of existing decorative items specialized in displaying text, items and armor!",
 	"authors": [
-		"Me!"
+		"LoafyBunny"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/project/bunnysbetterdisplays",
+		"sources": "https://github.com/BaguetteBunny/bunnys-better-displays"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/bunnys-better-displays/icon.png",
