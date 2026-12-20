@@ -20,13 +20,16 @@ import java.util.Map;
 public class ColoredNameTagItem extends NameTagItem {
     private static final Map<String, Integer> NAME_COLORS = Map.of(
             "Ysabella", 8388608,
-            "Dream", 43315,
             "Baguette_Bunny", 16714856,
             "sdantaray", 65535,
             "TheCryingGrim", 14863280,
             "Dawk1203", 15511040,
+
             "Mogswamp", 4388243,
-            "Fundy", 16570281
+            "Fundy", 16570281,
+            "Knarfy", 6826657,
+            "rekrap2", 1781140,
+            "Branzy", 10188728
     );
 
     public final int firstTextColor;
